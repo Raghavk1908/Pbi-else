@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pa">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ — MCQ Challenge</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="rainLayer" class="rain-layer" aria-hidden="true"></div>
+
+  <!-- Opening Modal -->
+  <div id="openingModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="badge">PUNJABI MCQ EDITION</div>
+      <h1>ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ</h1>
+      <p class="subtitle">
+        4 Levels • Har level mein 30 MCQ questions (+10 backup) • Last mein Grand Celebration!
+      </p>
+      <div class="modal-actions">
+        <button id="startChallengeBtn" type="button" class="btn btn-gold">
+          Start Challenge →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <main class="app-shell">
+    <header class="top-bar">
+      <div>
+        <div class="brand">ਪੰਜਾਬੀ ਦਾ ਸਫ਼ਰ</div>
+        <div id="poolInfo" class="muted">Level 1 • Completed: 0 / 30</div>
+      </div>
+
+      <div id="levelButtons" class="level-switcher" aria-label="Select Level">
+        <button type="button" class="level-btn active" data-level="1">L1</button>
+        <button type="button" class="level-btn" data-level="2">L2</button>
+        <button type="button" class="level-btn" data-level="3">L3</button>
+        <button type="button" class="level-btn" data-level="4">L4</button>
+      </div>
+    </header>
+
+    <!-- HUD & Progress -->
+    <section class="hud-card">
+      <div class="hud-pills">
+        <span id="qProgressPill" class="pill">Question 1 / 30</span>
+        <span id="scorePill" class="pill pill-gold">Score: 0</span>
+        <span id="livesPill" class="pill pill-rose">Lives: ❤️❤️</span>
+        <span id="backupPill" class="pill">Backup: 10</span>
+      </div>
+      <div class="progress-track">
+        <div id="progressBar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+    </section>
+
+    <!-- Active Question Card -->
+    <section id="gameCard" class="card">
+      <div class="card-top">
+        <span id="questionTag" class="q-tag">LEVEL 1 • ENG → PUNJABI</span>
+        <button id="restartLevelBtn" type="button" class="btn btn-ghost btn-sm">
+          Restart Level
+        </button>
+      </div>
+
+      <h2 id="questionText" class="question-text">Loading question...</h2>
+
+      <form id="answerForm">
+        <div id="mcqContainer" class="mcq-grid"></div>
+
+        <div class="form-footer">
+          <button id="submitAnswerBtn" type="submit" class="btn btn-gold">
+            Submit Answer
+          </button>
+          <button id="nextQuestionBtn" type="button" class="btn btn-emerald hidden">
+            Next Question →
+          </button>
+        </div>
+      </form>
+
+      <div id="feedbackBox" class="feedback-box hidden"></div>
+    </section>
+
+    <!-- Level Summary / Out Card -->
+    <section id="summaryCard" class="card center-card hidden">
+      <h2 id="summaryTitle">Level Complete!</h2>
+      <p id="summaryMessage" class="subtitle"></p>
+      <p id="summaryExtras" class="muted"></p>
+      <div class="modal-actions">
+        <button id="proceedNextBtn" type="button" class="btn btn-gold hidden">
+          Start Next Level →
+        </button>
+        <button id="retryCurrentBtn" type="button" class="btn btn-ghost">
+          Retry Level
+        </button>
+      </div>
+    </section>
+
+    <!-- Grand Finale Celebration Card -->
+    <section id="finaleCard" class="card center-card finale-card hidden">
+      <div class="badge">GRAND CELEBRATION</div>
+      <h2>🎉 Mubarak Ho! Saare Levels Complete! 🎉</h2>
+      <p id="finaleText" class="subtitle"></p>
+
+      <div class="cake-stage">
+        <div id="cakeVisual" class="cake-visual" aria-live="polite">🎂</div>
+        <p id="cakeStatus" class="muted">
+          Step 1: Knife le aao cake cut karne ke liye.
+        </p>
+        <div class="cake-controls">
+          <button id="bringKnifeBtn" type="button" class="btn btn-gold">
+            🔪 Bring Knife
+          </button>
+          <button id="cutCakeBtn" type="button" class="btn btn-crimson" disabled>
+            🍰 Cut Cake
+          </button>
+          <button id="feedCreamBtn" type="button" class="btn btn-emerald" disabled>
+            🍦 Celebrate & Cream
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-actions">
+        <button id="moreFireworksBtn" type="button" class="btn btn-gold">
+          🎆 More Celebration Rain
+        </button>
+        <button id="replayAllBtn" type="button" class="btn btn-ghost">
+          ↺ Play Again from Level 1
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
